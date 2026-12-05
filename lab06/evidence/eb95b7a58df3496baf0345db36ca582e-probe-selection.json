@@ -1,0 +1,20 @@
+{
+  "kind": "coursekit.run",
+  "_evidence": {
+    "schema_version": 1,
+    "student_id": "2410311308",
+    "experiment_id": "06",
+    "run_id": "eb95b7a58df3496baf0345db36ca582e",
+    "captured_at": "2026-12-05T06:00:57.823287+00:00",
+    "stage": "probe-selection"
+  },
+  "result": null,
+  "artifacts": [],
+  "command": [
+    ".\\.venv\\Scripts\\python.exe",
+    ".\\submissions\\lab06\\probe_selection.py"
+  ],
+  "exit_code": 0,
+  "stdout": "{\"q\": \"模拟服务的用户每周CPU推理配额是多少分钟？\", \"refused\": false, \"citations\": 2, \"answer_len\": 180, \"answer\": \"证据摘录（非大语言模型）：\\n[quota@v2:0-54] 模拟服务的用户配额：每个用户每周有120分钟CPU推理时间。配额在周一零点重置，超出配额的任务进入等待队列。\\n[queue@v1:0-79] 模拟服务的离线批任务队列每天凌晨两点处理。提交后返回job_id。查询任务状态使用job_id，失败任务仅可重试两次，\"}\n{\"q\": \"上传资料时需要删除哪些个人信息，缓存怎么处理？\", \"refused\": false, \"citations\": 2, \"answer_len\": 187, \"answer\": \"证据摘录（非大语言模型）：\\n[upload@v1:0-70] 资料上传要求：仅上传获得授权的教学资料。上传前删除姓名、手机号码、身份证号等个人信息。原始资料保留30天，删除请求须同时处理索引副本与缓存。\\n[cache@v1:0-69] 回答缓存规则：缓存键必须包含规范化问题、用户权限、数据版本、索引版本和生成器。文档更\"}\n",
+  "stderr": ""
+}

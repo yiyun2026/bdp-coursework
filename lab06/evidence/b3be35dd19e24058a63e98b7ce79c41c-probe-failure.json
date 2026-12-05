@@ -1,0 +1,20 @@
+{
+  "kind": "coursekit.run",
+  "_evidence": {
+    "schema_version": 1,
+    "student_id": "2410311308",
+    "experiment_id": "06",
+    "run_id": "b3be35dd19e24058a63e98b7ce79c41c",
+    "captured_at": "2026-12-05T06:03:19.709567+00:00",
+    "stage": "probe-failure"
+  },
+  "result": null,
+  "artifacts": [],
+  "command": [
+    ".\\.venv\\Scripts\\python.exe",
+    ".\\submissions\\lab06\\probe_failure.py"
+  ],
+  "exit_code": 0,
+  "stdout": "{\"question\": \"额度用光了之后会怎么处理\", \"threshold\": 0.13, \"refused\": true, \"reason\": \"insufficient_evidence\", \"top_score\": 0.08367}\n{\"question\": \"额度用光了之后会怎么处理\", \"threshold\": 0.05, \"refused\": false, \"reason\": null, \"top_score\": 0.08367}\n",
+  "stderr": ""
+}

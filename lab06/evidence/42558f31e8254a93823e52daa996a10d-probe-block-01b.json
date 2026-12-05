@@ -1,0 +1,20 @@
+{
+  "kind": "coursekit.run",
+  "_evidence": {
+    "schema_version": 1,
+    "student_id": "2410311308",
+    "experiment_id": "06",
+    "run_id": "42558f31e8254a93823e52daa996a10d",
+    "captured_at": "2026-12-05T05:48:10.071813+00:00",
+    "stage": "probe-block-01b"
+  },
+  "result": null,
+  "artifacts": [],
+  "command": [
+    ".\\.venv\\Scripts\\python.exe",
+    ".\\submissions\\lab06\\evidence_probe_01b.py"
+  ],
+  "exit_code": 0,
+  "stdout": "{\"question\": \"内部维护窗口是什么时间？\", \"role\": \"internal\", \"refused\": false, \"refusal_reason\": null}\nfirst_doc= maintenance\nfirst_score= 0.62829\n",
+  "stderr": ""
+}

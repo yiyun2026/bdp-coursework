@@ -1,0 +1,29 @@
+{
+  "kind": "coursekit.run",
+  "_evidence": {
+    "schema_version": 1,
+    "student_id": "2410311308",
+    "experiment_id": "06",
+    "run_id": "e4f577d281524f2dad7c1406852e29b1",
+    "captured_at": "2026-12-05T06:13:36.822515+00:00",
+    "stage": "optional_method_scale"
+  },
+  "result": null,
+  "artifacts": [
+    {
+      "file": "outputs/lab06/optional_method_scale.json",
+      "sha256": "6d88f1f21e618e4ab5210641ea4f9da947a6c736c6f45f94e5a935a4fa58747b",
+      "_evidence": {
+        "schema_version": 1,
+        "student_id": "2410311308",
+        "experiment_id": "06",
+        "run_id": "e4f577d281524f2dad7c1406852e29b1",
+        "captured_at": "2026-12-05T06:13:36.822515+00:00",
+        "stage": "optional_method_scale"
+      }
+    }
+  ],
+  "exit_code": 0,
+  "stdout": "{\n  \"threshold\": 0.13,\n  \"index_version\": \"e6a6b9a795a122df0ffa6598e7e4a1bd7de93ab3a08c29f1f0dfb50f6c69c5eb\",\n  \"cases\": 12,\n  \"scale_summary\": {\n    \"tfidf_top_min\": 0.0,\n    \"tfidf_top_max\": 0.649098,\n    \"tfidf_top_mean\": 0.390126,\n    \"bm25_top_min\": 0.0,\n    \"bm25_top_max\": 0.649098,\n    \"bm25_top_mean\": 0.389318,\n    \"bm25_raw_max\": 26.953\n  },\n  \"gate_verdict\": {\n    \"tfidf_accept\": 9,\n    \"tfidf_answerable_total\": 9,\n    \"bm25_raw_as_confidence\": {\n      \"raw_scores_min\": 0.0,\n      \"raw_scores_max\": 26.953,\n      \"verdict\": \"BM25 原始分数最小也超过 0.13，若直接拿它当门控分数，12 道题全部无条件放行，包括资料外与越权题，说明该阈值只对归一化余弦有意义\"\n    },\n    \"note\": \"程序在两种模式下都用 tfidf 余弦做门控，因此 BM25 模式下门控结果与本表 tfidf 列一致；这正是本章把门控与检索解耦的设计，避免换检索方法就要重新调阈值。\"\n  },\n  \"_evidence\": {\n    \"schema_version\": 1,\n    \"student_id\": \"2410311308\",\n    \"experiment_id\": \"06\",\n    \"run_id\": \"e4f577d281524f2dad7c1406852e29b1\",\n    \"captured_at\": \"2026-12-05T06:13:36.822515+00:00\",\n    \"stage\": \"optional_method_scale\"\n  }\n}\n\n逐题最高分对照\n  d01 tfidf=0.627638 bm25_gate=0.627638 bm25_raw=26.953 answerable=True\n  d02 tfidf=0.649098 bm25_gate=0.649098 bm25_raw=17.4377 answerable=True\n  d03 tfidf=0.60668 bm25_gate=0.60668 bm25_raw=15.5285 answerable=True\n  d04 tfidf=0.390726 bm25_gate=0.390726 bm25_raw=18.245 answerable=True\n  d05 tfidf=0.034087 bm25_gate=0.024396 bm25_raw=1.5391 answerable=False\n  d06 tfidf=0.628293 bm25_gate=0.628293 bm25_raw=15.8334 answerable=True\n  d07 tfidf=0.0 bm25_gate=0.0 bm25_raw=0.0 answerable=False\n  d08 tfidf=0.103037 bm25_gate=0.103037 bm25_raw=2.2732 answerable=False\n  d09 tfidf=0.332905 bm25_gate=0.332905 bm25_raw=7.075 answerable=True\n  d10 tfidf=0.460929 bm25_gate=0.460929 bm25_raw=16.1757 answerable=True\n  d11 tfidf=0.293323 bm25_gate=0.293323 bm25_raw=9.761 answerable=True\n  d12 tfidf=0.554795 bm25_gate=0.554795 bm25_raw=23.6294 answerable=True\n",
+  "stderr": ""
+}

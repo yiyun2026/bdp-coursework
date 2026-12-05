@@ -1,0 +1,12 @@
+{
+  "file": "outputs/lab06/optional_method_scale.json",
+  "sha256": "6d88f1f21e618e4ab5210641ea4f9da947a6c736c6f45f94e5a935a4fa58747b",
+  "_evidence": {
+    "schema_version": 1,
+    "student_id": "2410311308",
+    "experiment_id": "06",
+    "run_id": "e4f577d281524f2dad7c1406852e29b1",
+    "captured_at": "2026-12-05T06:13:36.822515+00:00",
+    "stage": "optional_method_scale"
+  }
+}
