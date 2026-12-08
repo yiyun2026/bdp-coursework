@@ -1,0 +1,120 @@
+{
+  "cache_capacity_observation": {
+    "capacity": 2,
+    "sequence": [
+      "A:配额题",
+      "B:日志保留",
+      "C:删除个人信息",
+      "A:配额题再次"
+    ],
+    "cache_hit": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "prediction": "最后一个 A 不命中",
+    "actual": "最后一个 A 不命中，与预测一致",
+    "explanation": "容量 2 只能保留最近两条，A 被按插入顺序挤出；策略是 FIFO 而非 LRU",
+    "recovered_to": 256
+  },
+  "whitelist_extension": {
+    "line": "coursekit/service.py:100",
+    "before": "use_stats = normalized in {'查询实时服务统计', '各服务有多少请求'}",
+    "after": "use_stats = normalized in {'查询实时服务统计', '各服务有多少请求', '查看平台请求统计'}",
+    "positive": "查看平台请求统计",
+    "positive_result": "tool=service_stats，rows 与 /stats 及磁盘文件完全一致",
+    "negative": "帮我删掉数据库",
+    "negative_result": "走正常检索路径，rows 为空，未执行任何操作"
+  },
+  "invalid_role": {
+    "request_role": "administrator",
+    "status": 422,
+    "detail": "literal_error on body.role, expected 'public' or 'internal'",
+    "is_crash": false
+  },
+  "stats_consistency": {
+    "endpoint_stats": [
+      [
+        "assistant",
+        14009,
+        12633388,
+        4310320
+      ],
+      [
+        "batch",
+        2023,
+        1816567,
+        616515
+      ],
+      [
+        "search",
+        3970,
+        3568992,
+        1219714
+      ]
+    ],
+    "disk_file": [
+      [
+        "assistant",
+        14009,
+        12633388,
+        4310320
+      ],
+      [
+        "batch",
+        2023,
+        1816567,
+        616515
+      ],
+      [
+        "search",
+        3970,
+        3568992,
+        1219714
+      ]
+    ],
+    "tool_call": [
+      [
+        "assistant",
+        14009,
+        12633388,
+        4310320
+      ],
+      [
+        "batch",
+        2023,
+        1816567,
+        616515
+      ],
+      [
+        "search",
+        3970,
+        3568992,
+        1219714
+      ]
+    ],
+    "consistent": true,
+    "total_requests": 20002
+  },
+  "permission_cases": {
+    "public_first": {
+      "refused": true,
+      "reason": "insufficient_authorized_evidence",
+      "cache_hit": false
+    },
+    "internal": {
+      "refused": false,
+      "citations": 2,
+      "cache_hit": false
+    },
+    "public_second": {
+      "refused": true,
+      "reason": "insufficient_authorized_evidence",
+      "cache_hit": true
+    },
+    "cross_permission_hit": false,
+    "prediction": "public 不能命中 internal 的缓存",
+    "actual": "public 第二次仍拒答，未跨权限命中"
+  }
+}

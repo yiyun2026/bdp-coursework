@@ -54,6 +54,11 @@ lab05/                                   实验 05 规则文档整理与可解�
 └── results/                             retrieval.json、baseline_lexical.json、
                                          optional_methods.json、knowledge.manifest.json
 
+lab07/                                   实验 07 数据服务部署与可观测性
+├── evidence/                            服务证据与 01..10 共 10 张评分截图
+├── code/                                service_before.py 与 service_after.py
+└── results/                             load_test.json、observations.json
+
 lab06/                                   实验 06 证据查询与结果评价
 ├── evidence/                            成功运行的 JSON 与同名 HTML 成对；
 │                                        另含 evidence-01..28 共 28 张评分截图
@@ -259,6 +264,54 @@ RRF 手算与程序逐位一致，cache 为 1/61 + 1/61 = 0.032787。零分验�
 **冻结与测试**：第一轮 freeze `0d8371e8`（代码哈希 `912184a5`）与 test `c4574253`；因调整注释空白重新 freeze `7877bc27`（`675ab28c`）与 test `fdba261d`，报告以第二轮为准并标注 test 已见。测试集五项指标均为 1.0。
 
 **选做**：TF-IDF 与 BM25 分数尺度对照。程序在两种检索下都用 TF-IDF 余弦门控，因此 BM25 模式门控结果与 TF-IDF 一致。TF-IDF 首位均值 0.390126，BM25 原始分数最大 26.953 且无上界，若直接与 0.13 比较将全部放行。
+
+## 实验 07 摘要
+
+**原生 HTTP 服务**，未使用 Docker 容器拓展，未安装本地 Qwen 模型。
+
+启动命令为 Uvicorn 加载 coursekit.service 应用，绑定 127.0.0.1 的 8000 端口。服务端 run_id 为 `128c1a774d9046b8bc6ec5a72becb84f`，索引版本 `e6a6b9a7…`，数据版本 `386bb12f…`。
+
+**接口与权限**
+
+| 场景 | 状态码 | 结果 |
+|---|---:|---|
+| 健康检查 | 200 | `status=ready`，`authentication=simulated_role_loopback_only` |
+| 配额问答 public | 200 | 回答，2 条引用 |
+| 内部维护 public | 200 | 拒答，`insufficient_authorized_evidence` |
+| 内部维护 internal | 200 | 回答，2 条引用 |
+| 内部维护 public 再问 | 200 | 仍拒答，缓存命中自己的拒答结果，未跨权限 |
+| 非法角色 administrator | 422 | 字段校验拒绝，非服务崩溃 |
+
+**三处统计一致**：`/stats`、固定工具调用、磁盘 `realtime_service.json` 三者完全相同，合计 20,002 条请求。
+
+**缓存键**：角色与数据版本都参与计算，`public`、`internal`、`data_v2` 三个键完全不同。
+
+**20 次请求实测**
+
+| 指标 | 值 |
+|---|---:|
+| 请求数 / 错误数 | 20 / 0 |
+| 错误率 | 0 |
+| 墙钟秒数 | 0.2776 |
+| 吞吐（串行） | 72.05 次/秒 |
+| p50 / p95 | 13.745 / 15.744 毫秒 |
+| 缓存命中率 | 0.9（此前已预热） |
+
+**缓存容量观察**：容量改 2 后，全新进程 A、B、C、A 四次全部未命中，与预测一致，证明淘汰策略是先进先出而非最近最少使用。测后已恢复 256。
+
+**白名单扩展**（本章唯一必交 diff）：`service.py:100` 增加固定短语 `查看平台请求统计`。正例返回 `tool=service_stats`，数据与 `/stats` 一致；负例 `帮我删掉数据库` 走正常检索路径，未执行任何操作。
+
+## 实验 07 运行证据索引
+
+| stage | run_id | 说明 |
+|---|---|---|
+| start | `2cccf07d846d4030beec13932598a642` | 身份登记 |
+| probe-01 | `cfa9f88d611d4c02bbf09e4a1dd8ea9b` | 索引版本探针 |
+| cache-key | `10575c7e439940ea91f7ff853d1cae1d` | 缓存键三组对照 |
+| http_benchmark | `f82460fbe3b84a53a109f82c4ff1b07e` | 20 次请求测试 |
+| final | `0e5b96a02584454ab04cdefca5a5261f` | 最终身份登记 |
+
+服务端逐次响应统一使用服务进程 run_id `128c1a774d9046b8bc6ec5a72becb84f`，与客户端测试 run_id 分别标识，不合并。
 
 ## 实验 06 运行证据索引
 
