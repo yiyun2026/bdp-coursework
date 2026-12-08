@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>学号 2410311308 · 实验/项目 07</title><style>body{margin:0;font:16px/1.6 sans-serif;background:#f4f6f8;color:#142235}header{position:sticky;top:0;background:#142e50;color:white;padding:18px 24px;overflow-wrap:anywhere;z-index:2}header strong{font-size:24px}header small{display:block}main{padding:20px 24px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;padding:20px;border:1px solid #cbd5e1}@media print{header{position:fixed;top:0}main{padding-top:100px}}</style><header><strong>学号 2410311308 · 实验/项目 07</strong><small>run_id: 582082c4814f4965b98b21f20874404d · 2026-12-08T07:44:30.631720+00:00 · optional_latency_breakdown</small></header><main><p>本页展示本次运行的原始记录。截图必须完整保留顶部学号、编号、run_id和相关结果。该标识用于证据关联；原创性还须结合代码差异和现场验收。</p><pre>{
+  &quot;kind&quot;: &quot;coursekit.run&quot;,
+  &quot;_evidence&quot;: {
+    &quot;schema_version&quot;: 1,
+    &quot;student_id&quot;: &quot;2410311308&quot;,
+    &quot;experiment_id&quot;: &quot;07&quot;,
+    &quot;run_id&quot;: &quot;582082c4814f4965b98b21f20874404d&quot;,
+    &quot;captured_at&quot;: &quot;2026-12-08T07:44:30.631720+00:00&quot;,
+    &quot;stage&quot;: &quot;optional_latency_breakdown&quot;
+  },
+  &quot;result&quot;: null,
+  &quot;artifacts&quot;: [
+    {
+      &quot;file&quot;: &quot;outputs/lab07/optional_latency_breakdown.json&quot;,
+      &quot;sha256&quot;: &quot;50a3c6af1598eee90faf16a7facfe9f4f6276de9a6a381b50c5a132eae0b5c9d&quot;,
+      &quot;_evidence&quot;: {
+        &quot;schema_version&quot;: 1,
+        &quot;student_id&quot;: &quot;2410311308&quot;,
+        &quot;experiment_id&quot;: &quot;07&quot;,
+        &quot;run_id&quot;: &quot;582082c4814f4965b98b21f20874404d&quot;,
+        &quot;captured_at&quot;: &quot;2026-12-08T07:44:30.631720+00:00&quot;,
+        &quot;stage&quot;: &quot;optional_latency_breakdown&quot;
+      }
+    }
+  ],
+  &quot;exit_code&quot;: 0,
+  &quot;stdout&quot;: &quot;{\n  \&quot;source\&quot;: \&quot;outputs/lab07/load_test.json\&quot;,\n  \&quot;source_run_id\&quot;: null,\n  \&quot;total_requests\&quot;: 20,\n  \&quot;overall\&quot;: {\n    \&quot;n\&quot;: 20,\n    \&quot;mean_ms\&quot;: 13.481,\n    \&quot;min_ms\&quot;: 10.495,\n    \&quot;p50_ms\&quot;: 13.745,\n    \&quot;p95_ms\&quot;: 15.744,\n    \&quot;max_ms\&quot;: 16.263\n  },\n  \&quot;by_cache_state\&quot;: {\n    \&quot;hit\&quot;: {\n      \&quot;n\&quot;: 18,\n      \&quot;mean_ms\&quot;: 13.202,\n      \&quot;min_ms\&quot;: 10.495,\n      \&quot;p50_ms\&quot;: 13.441,\n      \&quot;p95_ms\&quot;: 15.525,\n      \&quot;max_ms\&quot;: 15.526\n    },\n    \&quot;miss\&quot;: {\n      \&quot;n\&quot;: 2,\n      \&quot;mean_ms\&quot;: 15.99,\n      \&quot;min_ms\&quot;: 15.717,\n      \&quot;p50_ms\&quot;: 15.99,\n      \&quot;p95_ms\&quot;: 16.236,\n      \&quot;max_ms\&quot;: 16.263\n    }\n  },\n  \&quot;by_request_kind\&quot;: {\n    \&quot;stats_tool\&quot;: {\n      \&quot;n\&quot;: 4,\n      \&quot;mean_ms\&quot;: 14.602,\n      \&quot;min_ms\&quot;: 11.639,\n      \&quot;p50_ms\&quot;: 15.525,\n      \&quot;p95_ms\&quot;: 15.688,\n      \&quot;max_ms\&quot;: 15.717\n    },\n    \&quot;retrieval\&quot;: {\n      \&quot;n\&quot;: 16,\n      \&quot;mean_ms\&quot;: 13.201,\n      \&quot;min_ms\&quot;: 10.495,\n      \&quot;p50_ms\&quot;: 13.441,\n      \&quot;p95_ms\&quot;: 15.559,\n      \&quot;max_ms\&quot;: 16.263\n    }\n  },\n  \&quot;cross_groups\&quot;: {\n    \&quot;retrieval|hit\&quot;: {\n      \&quot;n\&quot;: 15,\n      \&quot;mean_ms\&quot;: 12.997,\n      \&quot;min_ms\&quot;: 10.495,\n      \&quot;p50_ms\&quot;: 13.255,\n      \&quot;p95_ms\&quot;: 14.936,\n      \&quot;max_ms\&quot;: 15.324\n    },\n    \&quot;retrieval|miss\&quot;: {\n      \&quot;n\&quot;: 1,\n      \&quot;mean_ms\&quot;: 16.263,\n      \&quot;min_ms\&quot;: 16.263,\n      \&quot;p50_ms\&quot;: 16.263,\n      \&quot;p95_ms\&quot;: 16.263,\n      \&quot;max_ms\&quot;: 16.263\n    },\n    \&quot;stats_tool|hit\&quot;: {\n      \&quot;n\&quot;: 3,\n      \&quot;mean_ms\&quot;: 14.23,\n      \&quot;min_ms\&quot;: 11.639,\n      \&quot;p50_ms\&quot;: 15.524,\n      \&quot;p95_ms\&quot;: 15.525,\n      \&quot;max_ms\&quot;: 15.526\n    },\n    \&quot;stats_tool|miss\&quot;: {\n      \&quot;n\&quot;: 1,\n      \&quot;mean_ms\&quot;: 15.717,\n      \&quot;min_ms\&quot;: 15.717,\n      \&quot;p50_ms\&quot;: 15.717,\n      \&quot;p95_ms\&quot;: 15.717,\n      \&quot;max_ms\&quot;: 15.717\n    }\n  },\n  \&quot;miss_detail\&quot;: [\n    {\n      \&quot;request_no\&quot;: 1,\n      \&quot;kind\&quot;: \&quot;stats_tool\&quot;,\n      \&quot;latency_ms\&quot;: 15.717\n    },\n    {\n      \&quot;request_no\&quot;: 2,\n      \&quot;kind\&quot;: \&quot;retrieval\&quot;,\n      \&quot;latency_ms\&quot;: 16.263\n    }\n  ],\n  \&quot;hit_latency_range_ms\&quot;: [\n    10.495,\n    15.526\n  ],\n  \&quot;limitations\&quot;: \&quot;仅两次未命中样本，样本量过小，命中与未命中组的分位数对比不能作为稳定结论；二十条样本计算 p95 本身就不稳定。本分析只描述这组请求内部的结构，不外推为服务性能指标或容量结论。\&quot;,\n  \&quot;note\&quot;: \&quot;本脚本只读已生成的 load_test.json，不发起新请求，不修改服务与缓存状态。\&quot;,\n  \&quot;_evidence\&quot;: {\n    \&quot;schema_version\&quot;: 1,\n    \&quot;student_id\&quot;: \&quot;2410311308\&quot;,\n    \&quot;experiment_id\&quot;: \&quot;07\&quot;,\n    \&quot;run_id\&quot;: \&quot;582082c4814f4965b98b21f20874404d\&quot;,\n    \&quot;captured_at\&quot;: \&quot;2026-12-08T07:44:30.631720+00:00\&quot;,\n    \&quot;stage\&quot;: \&quot;optional_latency_breakdown\&quot;\n  }\n}\n&quot;,
+  &quot;stderr&quot;: &quot;&quot;
+}</pre></main></html>

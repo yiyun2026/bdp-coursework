@@ -1,0 +1,29 @@
+{
+  "kind": "coursekit.run",
+  "_evidence": {
+    "schema_version": 1,
+    "student_id": "2410311308",
+    "experiment_id": "07",
+    "run_id": "582082c4814f4965b98b21f20874404d",
+    "captured_at": "2026-12-08T07:44:30.631720+00:00",
+    "stage": "optional_latency_breakdown"
+  },
+  "result": null,
+  "artifacts": [
+    {
+      "file": "outputs/lab07/optional_latency_breakdown.json",
+      "sha256": "50a3c6af1598eee90faf16a7facfe9f4f6276de9a6a381b50c5a132eae0b5c9d",
+      "_evidence": {
+        "schema_version": 1,
+        "student_id": "2410311308",
+        "experiment_id": "07",
+        "run_id": "582082c4814f4965b98b21f20874404d",
+        "captured_at": "2026-12-08T07:44:30.631720+00:00",
+        "stage": "optional_latency_breakdown"
+      }
+    }
+  ],
+  "exit_code": 0,
+  "stdout": "{\n  \"source\": \"outputs/lab07/load_test.json\",\n  \"source_run_id\": null,\n  \"total_requests\": 20,\n  \"overall\": {\n    \"n\": 20,\n    \"mean_ms\": 13.481,\n    \"min_ms\": 10.495,\n    \"p50_ms\": 13.745,\n    \"p95_ms\": 15.744,\n    \"max_ms\": 16.263\n  },\n  \"by_cache_state\": {\n    \"hit\": {\n      \"n\": 18,\n      \"mean_ms\": 13.202,\n      \"min_ms\": 10.495,\n      \"p50_ms\": 13.441,\n      \"p95_ms\": 15.525,\n      \"max_ms\": 15.526\n    },\n    \"miss\": {\n      \"n\": 2,\n      \"mean_ms\": 15.99,\n      \"min_ms\": 15.717,\n      \"p50_ms\": 15.99,\n      \"p95_ms\": 16.236,\n      \"max_ms\": 16.263\n    }\n  },\n  \"by_request_kind\": {\n    \"stats_tool\": {\n      \"n\": 4,\n      \"mean_ms\": 14.602,\n      \"min_ms\": 11.639,\n      \"p50_ms\": 15.525,\n      \"p95_ms\": 15.688,\n      \"max_ms\": 15.717\n    },\n    \"retrieval\": {\n      \"n\": 16,\n      \"mean_ms\": 13.201,\n      \"min_ms\": 10.495,\n      \"p50_ms\": 13.441,\n      \"p95_ms\": 15.559,\n      \"max_ms\": 16.263\n    }\n  },\n  \"cross_groups\": {\n    \"retrieval|hit\": {\n      \"n\": 15,\n      \"mean_ms\": 12.997,\n      \"min_ms\": 10.495,\n      \"p50_ms\": 13.255,\n      \"p95_ms\": 14.936,\n      \"max_ms\": 15.324\n    },\n    \"retrieval|miss\": {\n      \"n\": 1,\n      \"mean_ms\": 16.263,\n      \"min_ms\": 16.263,\n      \"p50_ms\": 16.263,\n      \"p95_ms\": 16.263,\n      \"max_ms\": 16.263\n    },\n    \"stats_tool|hit\": {\n      \"n\": 3,\n      \"mean_ms\": 14.23,\n      \"min_ms\": 11.639,\n      \"p50_ms\": 15.524,\n      \"p95_ms\": 15.525,\n      \"max_ms\": 15.526\n    },\n    \"stats_tool|miss\": {\n      \"n\": 1,\n      \"mean_ms\": 15.717,\n      \"min_ms\": 15.717,\n      \"p50_ms\": 15.717,\n      \"p95_ms\": 15.717,\n      \"max_ms\": 15.717\n    }\n  },\n  \"miss_detail\": [\n    {\n      \"request_no\": 1,\n      \"kind\": \"stats_tool\",\n      \"latency_ms\": 15.717\n    },\n    {\n      \"request_no\": 2,\n      \"kind\": \"retrieval\",\n      \"latency_ms\": 16.263\n    }\n  ],\n  \"hit_latency_range_ms\": [\n    10.495,\n    15.526\n  ],\n  \"limitations\": \"仅两次未命中样本，样本量过小，命中与未命中组的分位数对比不能作为稳定结论；二十条样本计算 p95 本身就不稳定。本分析只描述这组请求内部的结构，不外推为服务性能指标或容量结论。\",\n  \"note\": \"本脚本只读已生成的 load_test.json，不发起新请求，不修改服务与缓存状态。\",\n  \"_evidence\": {\n    \"schema_version\": 1,\n    \"student_id\": \"2410311308\",\n    \"experiment_id\": \"07\",\n    \"run_id\": \"582082c4814f4965b98b21f20874404d\",\n    \"captured_at\": \"2026-12-08T07:44:30.631720+00:00\",\n    \"stage\": \"optional_latency_breakdown\"\n  }\n}\n",
+  "stderr": ""
+}
