@@ -66,6 +66,16 @@ lab06/                                   实验 06 证据查询与结果评价
 │                                        intelligence_before.py 与 intelligence_after.py
 └── results/                             four_cases、threshold_sweep_dev、evaluation_dev/test、
                                          frozen_settings、optional_method_scale
+
+lab08/                                   实验 08 数据治理与可信发布
+├── evidence/                            全部运行的 JSON 与同名 HTML 成对；
+│                                        另含 evidence-01..07 共 7 张评分截图
+├── code/                                governance_before.py、governance_after.py、
+│                                        silver_lineage.diff、三个探针脚本
+├── results/                             release_checks_baseline.json、release_checks_extended.json、
+│                                        release_checks.json
+├── 发布说明.md / 恢复手册.md
+└── submission-manifest.json
 ```
 
 评分截图（`evidence-*.png`）统一放在各实验的 `evidence/` 下，命令行过程截图（`step-*.png`）统一放在 `screenshots/` 下。
@@ -315,6 +325,38 @@ RRF 手算与程序逐位一致，cache 为 1/61 + 1/61 = 0.032787。零分验�
 
 两次未命中（15.717、16.263）都超过命中组上界 15.526，方向上符合预期，但样本只有两个，不构成统计结论。统计工具略慢于检索，可能来自响应体更长与冷读样本各一次，本组数据无法区分。
 
+## 实验 08 摘要
+
+**发布门禁**：基线八项全部通过，九项门禁全部通过。
+
+| 运行 | run_id | 结果 |
+|---|---|---|
+| 身份登记 start | `e6353a37ab664a4496fb7a2fdd5379c6` | 学号 2410311308，实验 08 |
+| 八项基线门禁 | `93c0285053d34f17b155dba3ecb396e5` | 8/8 通过，release_ready 为 true |
+| 九项门禁 | `85343d3241a44ca180ea0f71784ba570` | 9/9 通过，新增 silver_lineage 为 true |
+| 版本失败与恢复 | `1a55c0f257f54532982036bbf11d95be` | StaleIndexError 后重建索引恢复 |
+| 血缘负例 | `4a24b48d42ee4f5a8dd8d362adb4730e` | 追加一字节后 hash_match 为 false |
+| 隔离状态对照 | `d21cb9e1819f4483b0e7bf055b869bc7` | quarantined 不命中，approved 命中 |
+| 身份登记 final | `d03876084d654ab6a451316b6f1b0fda` | 学号 2410311308，实验 08 |
+
+**第九项检查 silver_lineage**：在 coursekit/governance.py 中新增函数并登记到检查列表，核对银层 Parquet 实际哈希、
+data/manifests/silver.json 的 silver_sha256 与 data/state/latest.json 的 source_sha256 三者一致，
+并核对 Parquet 实际行数等于清单 rows。正例返回 silver_sha256 516b3d78 开头、20000 行、contract_version 2、
+latest_run_id c22a69acc29a。负例在临时副本追加一个空字节后实际哈希变为 34f9734d 开头，检查失败。
+
+**版本失败与恢复**：在临时目录建索引后向源文档追加换行，旧索引抛出 StaleIndexError 拒绝服务，
+重跑实验五重建后索引版本为 6dedc88b 开头，恢复可用。
+
+**选做：隔离状态观察**：主索引中 untrusted 为 quarantined，命中注入哨兵词为 False。
+临时副本改为 approved 后命中为 True，文档为 untrusted，片段数由 13 变为 14。改回 quarantined 后为 False。
+
+**血缘表**：原始事件 0d93bcd2 开头 20102 行，银层 516b3d78 开头 20000 行，
+实验四 latest 的 source_sha256 同为 516b3d78，实验五索引版本 e6a6b9a7 开头，
+实验六 code_sha256 675ab28c，实验七 load_test_sha256 cd6f4862，实验八九项全过。
+
+**边界**：哈希是字节指纹不是签名，门禁通过不等于系统安全，固定注入样本加隔离状态不能证明通用免疫，
+单节点回滚不等同于分布式恰好一次，角色字段为教学模拟。
+
 ## 实验 07 运行证据索引
 
 | stage | run_id | 说明 |
@@ -463,6 +505,18 @@ RRF 手算与程序逐位一致，cache 为 1/61 + 1/61 = 0.032787。零分验�
 所有证据文件的 `_evidence` 中 `student_id` 为 `2410311308`、`experiment_id` 为 `01`。
 
 ## 截图索引
+
+`lab08/evidence/` 下 7 张评分截图：
+
+| 文件 | 内容 |
+|---|---|
+| evidence-01.png | 九项门禁 |
+| evidence-02.png | silver_lineage 检查证据 |
+| evidence-03.png | 八项基线门禁 |
+| evidence-04.png | 版本失败与恢复 |
+| evidence-05.png | 血缘正负例 |
+| evidence-06.png | 隔离状态对照 |
+| evidence-07.png | 最终身份登记 |
 
 `lab01/screenshots/` 下两类：
 
