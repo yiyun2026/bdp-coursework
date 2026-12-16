@@ -1,0 +1,20 @@
+{
+  "kind": "coursekit.run",
+  "_evidence": {
+    "schema_version": 1,
+    "student_id": "2410311308",
+    "experiment_id": "08",
+    "run_id": "4a24b48d42ee4f5a8dd8d362adb4730e",
+    "captured_at": "2026-12-16T04:10:53.469650+00:00",
+    "stage": "probe-lineage-negative"
+  },
+  "result": null,
+  "artifacts": [],
+  "command": [
+    "./.venv/Scripts/python.exe",
+    "./submissions/lab08/silver_lineage_negative.py"
+  ],
+  "exit_code": 0,
+  "stdout": "=== 正常数据 ===\n{\"actual_silver\": \"516b3d78aab91c14\", \"manifest_silver\": \"516b3d78aab91c14\", \"latest_source\": \"516b3d78aab91c14\", \"hash_match\": true, \"latest_match\": true, \"passed\": true}\n=== 篡改 parquet 后 ===\n{\"actual_silver\": \"34f9734d1f2946a9\", \"manifest_silver\": \"516b3d78aab91c14\", \"latest_source\": \"516b3d78aab91c14\", \"hash_match\": false, \"latest_match\": false, \"passed\": false}\nEXPECTED_FAILURE: hash_match= False passed= False\n",
+  "stderr": ""
+}

@@ -1,0 +1,43 @@
+diff --git a/outputs/lab08/governance_before.py b/outputs/lab08/governance_after.py
+index c441b2e..d24d81e 100644
+--- a/outputs/lab08/governance_before.py
++++ b/outputs/lab08/governance_after.py
+@@ -233,10 +233,37 @@ def lab08() -> dict:
+         metrics = validate_http_evidence(read_evidence(path, lab="07"))
+         return {**metrics, "load_test_sha256": sha256(path)}
+ 
++    def silver_lineage_check():
++        # 本人新增第九项：验证 silver 数据血缘，从 Parquet 到实验 04 统计快照
++        manifest = read_json(DATA / "manifests/silver.json")
++        parquet = DATA / "silver/events.parquet"
++        require_check(parquet.is_file(), "缺少 silver parquet 文件")
++        actual_silver = sha256(parquet)
++        expected_silver = manifest.get("silver_sha256")
++        require_check(actual_silver == expected_silver,
++                      f"silver 哈希与 manifest 不一致：实际 {actual_silver}，清单 {expected_silver}")
++        latest = read_json(DATA / "state/latest.json")
++        source_sha = latest.get("source_sha256")
++        require_check(source_sha == actual_silver,
++                      f"实验 04 的 source_sha256 与 silver 哈希不一致：{source_sha} != {actual_silver}")
++        import pyarrow.parquet as pq
++        rows = pq.ParquetFile(parquet).metadata.num_rows
++        require_check(rows == manifest.get("rows"),
++                      f"silver 行数与 manifest 不一致：实际 {rows}，清单 {manifest.get('rows')}")
++        return {"silver_manifest": "data/manifests/silver.json",
++                "silver_file": "data/silver/events.parquet",
++                "silver_sha256": actual_silver,
++                "manifest_silver_sha256": expected_silver,
++                "latest_source_sha256": source_sha,
++                "silver_rows": rows,
++                "latest_run_id": latest.get("run_id"),
++                "contract_version": manifest.get("contract_version")}
++
+     for name, operation in [("identity_evidence", identity_evidence_check), ("artifact_integrity", manifest_check), ("permission_boundary", permission_check),
+                             ("injection_quarantine", injection_check), ("version_and_cache", version_check),
+                             ("replay_and_rollback", validate_replay_state), ("frozen_test_evaluation", evaluation_check),
+-                            ("http_service_evidence", service_check)]:
++                            ("http_service_evidence", service_check),
++                            ("silver_lineage", silver_lineage_check)]:
+         check(name, operation)
+     passed = all(row["passed"] for row in checks)
+     report = {"created_at": datetime.now(timezone.utc).isoformat(), "release_ready": passed, "serving_generator": "extractive",

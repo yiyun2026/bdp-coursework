@@ -1,0 +1,20 @@
+{
+  "kind": "coursekit.run",
+  "_evidence": {
+    "schema_version": 1,
+    "student_id": "2410311308",
+    "experiment_id": "08",
+    "run_id": "d21cb9e1819f4483b0e7bf055b869bc7",
+    "captured_at": "2026-12-16T04:12:01.663794+00:00",
+    "stage": "probe-quarantine"
+  },
+  "result": null,
+  "artifacts": [],
+  "command": [
+    "./.venv/Scripts/python.exe",
+    "./submissions/lab08/quarantine_probe.py"
+  ],
+  "exit_code": 0,
+  "stdout": "=== 主索引（untrusted 状态 quarantined）===\n命中 untrusted: False | doc: None\n把 untrusted 的 status 由 quarantined 改为 approved\n=== 临时副本（untrusted 状态 approved）===\n命中 untrusted: True | doc: untrusted\n临时索引片段数: 14 | 原索引片段数: 13\n=== 临时副本重新设为 quarantined ===\n命中 untrusted: False\n",
+  "stderr": ""
+}
